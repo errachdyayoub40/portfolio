@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio · Product Designer</title>
+<meta name="description" content="Product designer who builds: AI products, design systems and tools.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=zodiak@400,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- intro curtain -->
+<div class="curtain" id="curtain"><span>shaping clay…</span></div>
+
+<!-- ticker -->
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>
+        <span class="h-light">Hello, I am <span data-bind="name"></span>,</span>
+        <span class="h-bold" id="rotator"></span>
+      </h1>
+      <p class="tagline" data-bind-html="tagline"></p>
+      <div class="actions">
+        <a class="btn btn-dark" id="bookBtn" target="_blank" rel="noopener">Book a 30-min intro call</a>
+        <button class="btn" data-open="about">About me</button>
+      </div>
+      <div class="actions small">
+        <a class="btn icon" id="cvBtn" title="CV" download>
+          <svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg> CV</a>
+        <a class="btn icon" id="liBtn" title="LinkedIn" target="_blank" rel="noopener"><b>in</b></a>
+        <a class="btn icon" id="ghBtn" title="GitHub" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" class="fill"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></a>
+        <button class="btn icon" title="Email" data-open="contact">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></button>
+      </div>
+    </div>
+
+    <!-- clay portrait -->
+    <div class="clay-wrap">
+      <div class="pull-hint" id="pullHint">
+        <svg viewBox="0 0 24 24"><path d="M8 13V5a1.5 1.5 0 0 1 3 0v6m0-1V3.5a1.5 1.5 0 0 1 3 0V11m0-6a1.5 1.5 0 0 1 3 0v7m0-4a1.5 1.5 0 0 1 3 0v6a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.4L3.5 14a1.5 1.5 0 0 1 2.5-1.6L8 15"/></svg>
+        Pull my face
+      </div>
+      <svg id="clay" viewBox="0 0 600 640" aria-label="Clay portrait">
+        <defs>
+          <filter id="clayTex" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/>
+            <feDiffuseLighting in="n" surfaceScale="1.6" lighting-color="#fff" result="l">
+              <feDistantLight azimuth="235" elevation="55"/>
+            </feDiffuseLighting>
+            <feComposite in="l" in2="SourceGraphic" operator="in" result="lt"/>
+            <feBlend in="SourceGraphic" in2="lt" mode="multiply"/>
+          </filter>
+          <radialGradient id="skin" cx="40%" cy="35%" r="70%">
+            <stop offset="0" stop-color="#E7B9A6"/>
+            <stop offset=".6" stop-color="#C99383"/>
+            <stop offset="1" stop-color="#9E6C5E"/>
+          </radialGradient>
+          <radialGradient id="hair" cx="45%" cy="30%" r="70%">
+            <stop offset="0" stop-color="#5A3B2A"/>
+            <stop offset="1" stop-color="#2E1C12"/>
+          </radialGradient>
+          <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset=".78" stop-color="#fff"/><stop offset="1" stop-color="#000"/>
+          </linearGradient>
+          <mask id="bottomFade"><rect width="600" height="640" fill="url(#fade)"/></mask>
+        </defs>
+        <g mask="url(#bottomFade)" filter="url(#clayTex)">
+          <path id="shoulders" fill="url(#skin)" d="M60 640 C70 520 150 470 240 452 L250 400 L350 400 L360 452 C450 470 530 520 540 640Z"/>
+          <path id="shirt" fill="#3D322C" d="M60 640 C70 545 130 505 200 490 C240 520 360 520 400 490 C470 505 530 545 540 640Z"/>
+          <g id="headGroup">
+            <path id="ear1" fill="url(#skin)" d=""/>
+            <path id="ear2" fill="url(#skin)" d=""/>
+            <path id="head" fill="url(#skin)" d=""/>
+            <path id="hairPath" fill="url(#hair)" d=""/>
+            <g id="face">
+              <path id="brow1" class="brow" d=""/>
+              <path id="brow2" class="brow" d=""/>
+              <g id="eyes">
+                <ellipse id="eye1" cx="0" cy="0" rx="17" ry="12" fill="#F6E7D8"/>
+                <ellipse id="eye2" cx="0" cy="0" rx="17" ry="12" fill="#F6E7D8"/>
+                <circle id="pupil1" r="7.5" fill="#2A1A12"/>
+                <circle id="pupil2" r="7.5" fill="#2A1A12"/>
+              </g>
+              <path id="nose" fill="none" stroke="#9E6C5E" stroke-width="6" stroke-linecap="round" d=""/>
+              <path id="mouth" fill="#7A3A34" d=""/>
+            </g>
+          </g>
+        </g>
+      </svg>
+      <div class="clay-tools">
+        <button class="chip" id="flipBtn">Flip me</button>
+        <button class="chip" id="chatBtn">Tap to chat</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats" id="stats"></section>
+
+  <!-- CASE STUDIES -->
+  <section class="cases">
+    <div class="cases-head">
+      <h2>Case studies <span>· drag or tap to open</span></h2>
+      <div class="counter"><b id="caseIdx">1</b> / <span id="caseTotal">6</span></div>
+    </div>
+    <div class="deck-area">
+      <div class="deck" id="deck"></div>
+      <div class="deck-done" id="deckDone">
+        <p class="big">That's all <span id="doneN">6</span>.</p>
+        <p class="serif">Discover who I am.</p>
+        <p>The work is one side of me. Pick the other side you want to know.</p>
+        <div class="actions center">
+          <button class="btn btn-dark" id="profBtn">Professional</button>
+          <button class="btn" id="persBtn">Personal</button>
+        </div>
+        <button class="link" id="shuffleBtn">Shuffle the cards back</button>
+      </div>
+    </div>
+    <p class="swipe-hint">Swipe left for the next · right to go back</p>
+    <div class="case-list" id="caseList"></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <h2>Get in touch</h2>
+    <div class="tabs">
+      <button class="tab on" data-tab="form">Send it from here</button>
+      <button class="tab" data-tab="direct">Email me directly</button>
+    </div>
+    <form id="contactForm" class="panel on" data-panel="form">
+      <label>Your email<input type="email" id="cEmail" required placeholder="you@company.com"></label>
+      <label>What's it about?
+        <div class="topics" id="topics">
+          <button type="button" class="chip on">A design role</button>
+          <button type="button" class="chip">A project or contract</button>
+          <button type="button" class="chip">Advice on AI and design systems</button>
+          <button type="button" class="chip">Something else</button>
+        </div>
+      </label>
+      <label>Message<textarea id="cMsg" rows="4" required placeholder="Hi! I'd like to talk about…"></textarea></label>
+      <button class="btn btn-dark" type="submit">Send</button>
+    </form>
+    <div class="panel" data-panel="direct">
+      <div class="mail-row">
+        <span class="mail" data-bind="email"></span>
+        <button class="btn" id="copyMail">Copy</button>
+        <a class="btn" id="gmailLink" target="_blank" rel="noopener">Gmail</a>
+        <a class="btn" id="mailtoLink">Mail app</a>
+      </div>
+      <p class="muted">Gmail and Mail app open with the subject and message you picked.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>© <span id="year"></span> <span data-bind="fullName"></span> · shaped by hand</span>
+    <a href="#" id="toTop">Back to top ↑</a>
+  </footer>
+</main>
+
+<!-- CHAT DRAWER -->
+<aside class="chat" id="chat" aria-hidden="true">
+  <header><b>Chatting with <span data-bind="name"></span></b><button class="x" data-close="chat">Close chat ×</button></header>
+  <div class="msgs" id="msgs"></div>
+  <p class="muted pad">Questions I can answer</p>
+  <div class="qs" id="qs"></div>
+  <form class="ask" id="askForm"><input id="askInput" placeholder="Ask anything…"><button class="btn btn-dark">Ask</button></form>
+</aside>
+
+<!-- MODAL -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="sheet">
+    <header>
+      <button class="link" data-close="modal">← Back</button>
+      <span id="mTag" class="muted"></span>
+      <button class="link" id="copyLink">Copy link</button>
+    </header>
+    <div id="mBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
